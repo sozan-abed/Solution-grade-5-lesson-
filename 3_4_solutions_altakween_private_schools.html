@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.4 Solutions | Altakween Private Schools</title>
+  <style>
+    /* =========================================================================
+       ZERO-DEPENDENCY MODERN DESIGN SYSTEM — ALTAKWEEN PRIVATE SCHOOLS
+    ========================================================================= */
+    :root {
+      --teal-900: #164e63;
+      --teal-800: #155e75;
+      --teal-700: #0e7490;
+      --teal-600: #0891b2;
+      --teal-100: #cffafe;
+      --teal-50: #ecfeff;
+      --amber-800: #92400e;
+      --amber-600: #d97706;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --indigo-800: #3730a3;
+      --indigo-700: #4338ca;
+      --indigo-100: #e0e7ff;
+      --indigo-50: #eef2ff;
+      --rose-700: #be123c;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f0f9ff;
+      background-image: radial-gradient(rgba(14, 116, 144, 0.13) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      color: var(--slate-900);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--teal-100);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-700), var(--emerald-600));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-teal { background: var(--teal-100); color: var(--teal-900); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-emerald { background: var(--emerald-100); color: var(--emerald-800); }
+    .badge-indigo { background: var(--indigo-100); color: var(--indigo-800); }
+
+    .app-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .progress-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 6px 12px;
+      min-width: 148px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--slate-600);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal-700), var(--emerald-600));
+      transition: width 0.3s ease;
+    }
+
+    .xp-pill {
+      background: linear-gradient(135deg, var(--teal-900), var(--teal-700));
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--teal-700);
+      background: var(--teal-50);
+    }
+
+    .tab-btn.active {
+      background: var(--teal-700);
+      border-color: var(--teal-700);
+      color: var(--white);
+      box-shadow: 0 3px 10px rgba(14, 116, 144, 0.28);
+    }
+
+    /* Main Panels */
+    .main-area {
+      flex: 1;
+      padding: 20px 0 36px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout Grids */
+    .card {
+      background: var(--white);
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      color: var(--white);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bg-teal-grad { background: linear-gradient(135deg, var(--teal-900), var(--teal-700)); }
+    .bg-amber-grad { background: linear-gradient(135deg, #92400e, var(--amber-600)); }
+    .bg-emerald-grad { background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600)); }
+    .bg-indigo-grad { background: linear-gradient(135deg, var(--indigo-800), var(--teal-700)); }
+
+    .card-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 800;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--teal-700);
+      color: var(--white);
+      box-shadow: 0 3px 0 var(--teal-900);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-800); transform: translateY(-1px); }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      color: var(--white);
+      box-shadow: 0 3px 0 var(--emerald-800);
+    }
+    .btn-emerald:hover:not(:disabled) { background: var(--emerald-700); transform: translateY(-1px); }
+
+    .btn-amber {
+      background: var(--amber-500);
+      color: var(--slate-950);
+      box-shadow: 0 3px 0 var(--amber-800);
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--white);
+      border-color: var(--slate-300);
+      color: var(--slate-800);
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--teal-700);
+      background: var(--teal-50);
+    }
+
+    .btn-outline.selected {
+      background: var(--teal-100);
+      border-color: var(--teal-700);
+      color: var(--teal-900);
+    }
+
+    .btn-danger-outline {
+      background: var(--rose-50);
+      border-color: #fda4af;
+      color: var(--rose-700);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .btn-danger-outline:hover { background: var(--rose-100); }
+
+    /* Sub-panels & Callouts */
+    .sub-box {
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .sub-box-teal { background: var(--teal-50); border-color: #a5f3fc; }
+    .sub-box-amber { background: var(--amber-50); border-color: #fde68a; }
+    .sub-box-emerald { background: var(--emerald-50); border-color: #a7f3d0; }
+    .sub-box-rose { background: var(--rose-50); border-color: #fecdd3; }
+
+    /* Canvas Wrappers */
+    .canvas-stage {
+      width: 100%;
+      height: 310px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--slate-800);
+      background: #0b1629;
+      position: relative;
+    }
+
+    .canvas-stage-light {
+      width: 100%;
+      height: 270px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--slate-300);
+      background: var(--white);
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Form Controls */
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-300);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal-700);
+      box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.15);
+    }
+
+    /* Vocabulary Cards Grid */
+    .vocab-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .vocab-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--amber-500);
+      background: var(--amber-50);
+      color: var(--amber-800);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .vocab-pill:hover, .vocab-pill.active {
+      background: var(--amber-500);
+      color: var(--slate-950);
+    }
+
+    /* Checklist items */
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--white);
+      border: 1px solid #a5f3fc;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .goal-item:hover {
+      background: #cffafe;
+    }
+
+    .goal-item.checked {
+      background: var(--emerald-50);
+      border-color: #6ee7b7;
+      color: var(--emerald-800);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 100;
+      background: var(--slate-900);
+      color: var(--white);
+      border-left: 4px solid var(--amber-500);
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--white);
+      border-top: 1.5px solid var(--teal-100);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-600);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER & SMART NAVIGATION BAR
+  ========================================================================== -->
+  <header class="app-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <!-- Inline SVG Conical Solution Flask Icon -->
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"></path>
+              <path d="M10 3v5.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 8.5V3"></path>
+              <circle cx="11" cy="15" r="1" fill="currentColor"></circle>
+              <circle cx="14.5" cy="17" r="1" fill="currentColor"></circle>
+              <circle cx="9.5" cy="18" r="1" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="badges-row">
+              <span class="badge badge-teal">Altakween Private Schools</span>
+              <span class="badge badge-amber" dir="rtl">مدارس التكوين الخاصة</span>
+              <span class="badge badge-emerald">Grade 4/5 Science &amp; TIMSS Interactive Studio</span>
+            </div>
+            <h1 class="app-title">&gt; 3.4 Solutions <span style="font-weight:600;color:#475569;font-size:0.85em;">(Cambridge Primary Science • Pages 78–80)</span></h1>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span>Lab Progress</span>
+              <span id="progress-pct" class="mono">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="xp-pill" title="Science XP Points">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span id="xp-display" class="mono">0 XP</span>
+          </div>
+
+          <button type="button" id="btn-reset-all" class="btn btn-danger-outline">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Curriculum-Aligned Tabs -->
+      <nav class="tab-bar" aria-label="Lesson 3.4 Studio Sections">
+        <button type="button" class="tab-btn active" data-tab="tab-1">
+          Tab 1: Mixture Separation Lab &amp; Key Vocabulary (Page 78)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-2">
+          Tab 2: Dissolving &amp; Particle Simulator (Page 79)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-3">
+          Tab 3: Water Pollution &amp; Watershed Simulator (Pages 79–80)
+        </button>
+        <button type="button" class="tab-btn" data-tab="tab-4">
+          Tab 4: Textbook Questions (1–8) &amp; TIMSS Challenge (Page 80)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       MAIN STUDIO WORKSPACE
+  ========================================================================== -->
+  <main class="main-area">
+    <div class="container">
+
+      <!-- =====================================================================
+           TAB 1: MIXTURE SEPARATION LAB & KEY VOCABULARY (PAGE 78)
+      ====================================================================== -->
+      <section id="tab-1" class="tab-panel active">
+        <!-- Getting Started: Interactive Separation Station -->
+        <div class="card">
+          <div class="card-header bg-teal-grad">
+            <div>
+              <span class="card-eyebrow">Page 78 • Getting Started</span>
+              <h2 class="card-title">Interactive Mixture Separation Station (Mixtures a–e)</h2>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="sep-counter">0 / 5 Mixtures Separated</span>
+          </div>
+
+          <div class="card-body">
+            <p style="font-size:13.5px;color:var(--slate-700);margin-bottom:14px;">
+              Select each mixture (<strong>a</strong> through <strong>e</strong>) from page 78, then pick the best laboratory separation tool to separate its components!
+            </p>
+
+            <!-- Mixture Selector Pills -->
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="mixture-selector-bar">
+              <button type="button" class="btn btn-primary" data-mix="a">a. Peanuts &amp; Raisins</button>
+              <button type="button" class="btn btn-outline" data-mix="b">b. Sand &amp; Water</button>
+              <button type="button" class="btn btn-outline" data-mix="c">c. Rice &amp; Flour</button>
+              <button type="button" class="btn btn-outline" data-mix="d">d. Tea Leaves &amp; Water</button>
+              <button type="button" class="btn btn-outline" data-mix="e">e. Iron Filings &amp; Rice</button>
+            </div>
+
+            <div class="grid-2" style="align-items:start;">
+              <!-- Live Separation Animation Canvas -->
+              <div>
+                <div class="canvas-stage-light">
+                  <canvas id="separation-canvas"></canvas>
+                </div>
+              </div>
+
+              <!-- Tool Selection & Scientific Explanation -->
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="sub-box sub-box-teal">
+                  <div style="font-size:12px;font-weight:800;color:var(--teal-900);text-transform:uppercase;margin-bottom:4px;">Current Mixture</div>
+                  <h3 id="mix-title" style="font-size:17px;font-weight:800;color:var(--slate-900);margin-bottom:4px;">a. Peanuts and Raisins</h3>
+                  <p id="mix-desc" style="font-size:13px;color:var(--slate-700);">
+                    Two dry solids with large, easily visible pieces of different sizes and colors.
+                  </p>
+                </div>
+
+                <div class="sub-box">
+                  <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Choose the Best Lab Tool to Separate This Mixture:</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;" id="tool-buttons">
+                    <button type="button" class="btn btn-outline" data-tool="tweezers">Hand-picking / Tweezers</button>
+                    <button type="button" class="btn btn-outline" data-tool="filter">Filter Paper &amp; Funnel</button>
+                    <button type="button" class="btn btn-outline" data-tool="sieve">Fine Mesh Sieve</button>
+                    <button type="button" class="btn btn-outline" data-tool="strainer">Tea Strainer</button>
+                    <button type="button" class="btn btn-outline" data-tool="magnet">Bar Magnet</button>
+                  </div>
+                </div>
+
+                <div id="sep-feedback" class="sub-box sub-box-amber" style="font-size:13px;font-weight:700;color:var(--amber-800);">
+                  Tip: Look at the physical properties (size, state of matter, magnetism) of the two substances!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11-Word Vocabulary Explorer & "We are going to..." Checklist -->
+        <div class="grid-2">
+          <!-- Interactive 11-Word Vocabulary Explorer -->
+          <div class="card">
+            <div class="card-header bg-amber-grad">
+              <div>
+                <span class="card-eyebrow">Page 78 • Key Words (11 Terms)</span>
+                <h2 class="card-title">Interactive Vocabulary Explorer</h2>
+              </div>
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="vocab-counter">1 / 11 Explored</span>
+            </div>
+            <div class="card-body">
+              <p style="font-size:13px;color:var(--slate-600);margin-bottom:10px;">
+                Tap any of the 11 scientific words from page 78 to flip its definition card and listen to its pronunciation:
+              </p>
+              <div class="vocab-pill-grid" id="vocab-pill-grid"></div>
+
+              <div class="sub-box sub-box-amber" id="vocab-card-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                  <strong id="vocab-word-heading" style="font-size:20px;color:var(--amber-800);">dissolve</strong>
+                  <button type="button" class="btn btn-amber" id="btn-pronounce-word" style="padding:6px 12px;font-size:12px;">
+                    Pronounce Word
+                  </button>
+                </div>
+                <p id="vocab-word-def" style="font-size:13.5px;color:var(--slate-900);margin-bottom:8px;"></p>
+                <div id="vocab-word-ex" style="font-size:12.5px;color:var(--slate-700);background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #fde68a;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- "We are going to..." Learning Goals Tracker -->
+          <div class="card">
+            <div class="card-header bg-emerald-grad">
+              <div>
+                <span class="card-eyebrow">Page 78 • Learning Objectives</span>
+                <h2 class="card-title">"We are going to..." Goals Tracker</h2>
+              </div>
+              <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="goals-counter">0 / 10 Checked</span>
+            </div>
+            <div class="card-body">
+              <p style="font-size:13px;color:var(--slate-600);margin-bottom:10px;">
+                Check off each learning objective as you master it during the lesson:
+              </p>
+              <div id="learning-goals-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: DISSOLVING & PARTICLE SIMULATOR (PAGE 79)
+      ====================================================================== -->
+      <section id="tab-2" class="tab-panel">
+        <div class="card">
+          <div class="card-header bg-teal-grad">
+            <div>
+              <span class="card-eyebrow">Page 79 • Dissolving and Solutions</span>
+              <h2 class="card-title">Live Particle-Level Dissolving Lab</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-amber" id="btn-xray-toggle">Microscope X-Ray View (1,000,000×): OFF</button>
+              <button type="button" class="btn btn-emerald" id="btn-sensor-test">Run Tasting / Conductivity Sensor</button>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <!-- Controls Bar -->
+            <div class="grid-3" style="margin-bottom:16px;">
+              <div class="sub-box sub-box-teal" style="padding:12px;">
+                <div style="font-size:12px;font-weight:800;color:var(--teal-900);margin-bottom:6px;">1. Choose Solvent (Liquid):</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn btn-primary" data-solvent="water" style="padding:7px 11px;font-size:12px;">Pure Water (Universal Solvent)</button>
+                  <button type="button" class="btn btn-outline" data-solvent="tea" style="padding:7px 11px;font-size:12px;">Warm Tea</button>
+                </div>
+              </div>
+
+              <div class="sub-box sub-box-amber" style="padding:12px;">
+                <div style="font-size:12px;font-weight:800;color:var(--amber-800);margin-bottom:6px;">2. Add Substance to Beaker:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <button type="button" class="btn btn-amber" data-substance="sugar" style="padding:6px 10px;font-size:12px;">Sugar</button>
+                  <button type="button" class="btn btn-outline" data-substance="salt" style="padding:6px 10px;font-size:12px;">Salt</button>
+                  <button type="button" class="btn btn-outline" data-substance="sand" style="padding:6px 10px;font-size:12px;">Sand</button>
+                  <button type="button" class="btn btn-outline" data-substance="flour" style="padding:6px 10px;font-size:12px;">Flour</button>
+                  <button type="button" class="btn btn-outline" data-substance="oil" style="padding:6px 10px;font-size:12px;">Oil Drops</button>
+                </div>
+              </div>
+
+              <div class="sub-box sub-box-emerald" style="padding:12px;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="font-size:12px;font-weight:800;color:var(--emerald-800);margin-bottom:6px;">3. Mix &amp; Observe Behavior:</div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-emerald" id="btn-stir-beaker" style="flex:1;">Stir Beaker</button>
+                  <button type="button" class="btn btn-outline" id="btn-evaporate-reverse" style="flex:1;">Evaporate (Reverse)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canvas & Live Scientific Readout -->
+            <div class="grid-2" style="align-items:start;">
+              <div>
+                <div class="canvas-stage">
+                  <canvas id="dissolve-canvas"></canvas>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;font-weight:700;color:var(--slate-700);">
+                  <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#38bdf8;margin-right:4px;"></span>Solvent Particles (Water/Tea)</span>
+                  <span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#fde047;margin-right:4px;"></span>Solute / Added Particles</span>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="sub-box sub-box-teal" id="dissolve-status-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong id="dissolve-title" style="font-size:16px;color:var(--teal-900);">Sugar + Pure Water</strong>
+                    <span class="badge badge-emerald" id="dissolve-class-badge">Soluble Solid</span>
+                  </div>
+                  <p id="dissolve-narrative" style="font-size:13.5px;color:var(--slate-800);margin-bottom:8px;">
+                    Click <strong>Stir Beaker</strong>! Sugar is a <strong>soluble</strong> solid. When stirred, its particles break apart and spread uniformly into the spaces between water particles to form a clear, <strong>uniform solution</strong>.
+                  </p>
+                  <div id="sensor-readout" style="background:#fff;padding:9px 11px;border-radius:10px;border:1.5px solid #a5f3fc;font-size:12.5px;font-weight:700;color:var(--teal-900);">
+                    Sensor Status: Ready — Click "Run Tasting / Conductivity Sensor" to verify whether dissolved particles are still inside!
+                  </div>
+                </div>
+
+                <div class="sub-box sub-box-amber">
+                  <h3 style="font-size:14.5px;font-weight:800;color:var(--amber-800);margin-bottom:4px;">Why is Water Called the "Universal Solvent"?</h3>
+                  <p style="font-size:13px;color:var(--slate-800);">
+                    Many different substances can dissolve in water (such as sugar, salt, fertilisers, and gases). Because so many solids dissolve in water, scientists call water the <strong>universal solvent</strong>.
+                  </p>
+                </div>
+
+                <div class="sub-box sub-box-emerald">
+                  <h3 style="font-size:14.5px;font-weight:800;color:var(--emerald-800);margin-bottom:4px;">Reversible Physical Mixing</h3>
+                  <p style="font-size:13px;color:var(--slate-800);">
+                    Dissolving is a <strong>reversible</strong> process (not a new permanent chemical). If you warm a salt or sugar solution so the water <strong>evaporates</strong>, the solid crystals are left behind!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Solute + Solvent = Solution Equation Builder -->
+        <div class="card">
+          <div class="card-header bg-indigo-grad">
+            <div>
+              <span class="card-eyebrow">Page 79 • Mixture &amp; Solution Equations</span>
+              <h2 class="card-title">Interactive Solute + Solvent = Solution Builder</h2>
+            </div>
+          </div>
+          <div class="card-body">
+            <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">
+              Match the correct <strong>Solute</strong>, <strong>Solvent</strong>, and resulting <strong>Mixture/Solution</strong> for each real-world example from page 79:
+            </p>
+            <div class="grid-3" id="equation-builder-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: WATER POLLUTION & WATERSHED SIMULATOR (PAGES 79–80)
+      ====================================================================== -->
+      <section id="tab-3" class="tab-panel">
+        <div class="card">
+          <div class="card-header bg-teal-grad">
+            <div>
+              <span class="card-eyebrow">Pages 79–80 • Water Pollution</span>
+              <h2 class="card-title">Interactive Farm-to-River-to-Sea Watershed Simulation</h2>
+            </div>
+            <button type="button" class="btn btn-amber" id="btn-water-sensor">
+              Activate Water Quality / Chemical Sensor
+            </button>
+          </div>
+
+          <div class="card-body">
+            <!-- Toggleable Pollution Sources -->
+            <div class="grid-2" style="margin-bottom:14px;">
+              <div class="sub-box sub-box-amber" style="padding:12px;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--amber-800);margin-bottom:8px;">
+                  Toggle Soluble Pollutants (Invisible when dissolved!):
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" class="btn btn-outline" data-pollutant="acids">Factory Acids</button>
+                  <button type="button" class="btn btn-outline" data-pollutant="fertilisers">Chemical Fertilisers</button>
+                  <button type="button" class="btn btn-outline" data-pollutant="pesticides">Crop Pesticides</button>
+                  <button type="button" class="btn btn-primary" id="btn-trigger-rain">Trigger Rain Wash-Off</button>
+                </div>
+              </div>
+
+              <div class="sub-box sub-box-rose" style="padding:12px;">
+                <div style="font-size:12.5px;font-weight:800;color:var(--rose-700);margin-bottom:8px;">
+                  Toggle Insoluble Pollutants (Visible floating / cloudy waste):
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" class="btn btn-outline" data-pollutant="oil">Oil Slicks</button>
+                  <button type="button" class="btn btn-outline" data-pollutant="plastics">Floating Plastics</button>
+                  <button type="button" class="btn btn-outline" data-pollutant="waste">Human Body Waste</button>
+                  <button type="button" class="btn btn-emerald" id="btn-clean-watershed">Clean River &amp; Sea</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Watershed Canvas + Live Ecological & Sensor Readout -->
+            <div class="grid-2" style="align-items:start;">
+              <div class="canvas-stage-light" style="height:295px;">
+                <canvas id="watershed-canvas"></canvas>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <div class="sub-box sub-box-teal" id="watershed-visual-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:15px;color:var(--teal-900);">What Your Eyes See (Visual Appearance):</strong>
+                    <span class="badge badge-emerald" id="visual-water-badge">Crystal-Clear Water</span>
+                  </div>
+                  <p id="watershed-visual-text" style="font-size:13px;color:var(--slate-800);">
+                    The river and sea water look clean and healthy. Fish and underwater plants are thriving.
+                  </p>
+                </div>
+
+                <div class="sub-box sub-box-amber" id="watershed-sensor-box">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:15px;color:var(--amber-800);">Chemical &amp; Ecological Sensor Reading:</strong>
+                    <span class="badge badge-teal" id="sensor-mode-badge">Sensor Standby</span>
+                  </div>
+                  <p id="watershed-sensor-text" style="font-size:13px;color:var(--slate-800);">
+                    Toggle factory acids, chemical fertilisers, or pesticides and trigger rain, then click <strong>Activate Water Quality / Chemical Sensor</strong> to detect hidden dissolved toxins!
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Soluble vs. Insoluble Pollutant Classifier Game -->
+        <div class="card">
+          <div class="card-header bg-emerald-grad">
+            <div>
+              <span class="card-eyebrow">Pages 79–80 • Pollutant Classification Game</span>
+              <h2 class="card-title">Soluble vs. Insoluble Water Pollutant Classifier</h2>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="classifier-counter">0 / 6 Classified</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">
+              Classify each water pollutant mentioned on pages 79–80 as either <strong>Soluble (dissolves in water)</strong> or <strong>Insoluble (does not dissolve in water)</strong>:
+            </p>
+            <div class="grid-3" id="pollutant-classifier-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 4: TEXTBOOK QUESTIONS (1–8) & TIMSS MASTERY CHALLENGE (PAGE 80)
+      ====================================================================== -->
+      <section id="tab-4" class="tab-panel">
+        <!-- Interactive Workbook for All 8 Textbook Questions (Page 80) -->
+        <div class="card">
+          <div class="card-header bg-teal-grad">
+            <div>
+              <span class="card-eyebrow">Page 80 • Textbook Questions (1–8)</span>
+              <h2 class="card-title">Interactive Workbook: Questions 1 to 8 (Including 2a/2b, 3a/3b, 7a/7b)</h2>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="wb-counter">0 / 11 Parts Completed</span>
+          </div>
+          <div class="card-body">
+            <p style="font-size:13px;color:var(--slate-600);margin-bottom:14px;">
+              Use the scientific quick-select scaffold or type your own answer for every question on page 80, then compare with the model answer:
+            </p>
+            <div class="grid-2" id="textbook-questions-grid"></div>
+          </div>
+        </div>
+
+        <!-- 6-Question TIMSS Science Mastery Quiz -->
+        <div class="card">
+          <div class="card-header bg-amber-grad">
+            <div>
+              <span class="card-eyebrow">TIMSS Grade 4/5 Science Assessment</span>
+              <h2 class="card-title">6-Question Multi-Tier TIMSS Mastery Quiz</h2>
+            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;" id="quiz-score-badge">Score: 0 / 6</span>
+          </div>
+          <div class="card-body">
+            <div class="grid-2" id="timss-quiz-grid"></div>
+          </div>
+        </div>
+
+        <!-- Self-Assessment & Printable Junior Solutions & Water Scientist Certificate -->
+        <div class="card">
+          <div class="card-header bg-emerald-grad">
+            <div>
+              <span class="card-eyebrow">Self-Reflection &amp; Recognition</span>
+              <h2 class="card-title">Traffic-Light Self-Check &amp; Altakween Certificate</h2>
+            </div>
+            <button type="button" class="btn btn-amber no-print" id="btn-print-cert">Print / Save Certificate</button>
+          </div>
+          <div class="card-body">
+            <div class="grid-2" style="align-items:start;">
+              <div class="sub-box">
+                <h3 style="font-size:15.5px;font-weight:800;margin-bottom:6px;">
+                  How well can you explain dissolving, solutions, and soluble vs. insoluble water pollution?
+                </h3>
+                <p style="font-size:12.5px;color:var(--slate-600);margin-bottom:12px;">
+                  Choose the card that matches your confidence level:
+                </p>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <button type="button" class="btn btn-outline" data-tl="green" style="justify-content:flex-start;background:#ecfdf5;border-color:#34d399;color:#065f46;padding:12px 14px;">
+                    <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#16a34a;"></span>
+                    I get it! I can even explain solutes, solvents, and water pollution to others.
+                  </button>
+                  <button type="button" class="btn btn-outline" data-tl="yellow" style="justify-content:flex-start;background:#fefce8;border-color:#facc15;color:#854d0e;padding:12px 14px;">
+                    <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#eab308;"></span>
+                    I need a little more help with some vocabulary words.
+                  </button>
+                  <button type="button" class="btn btn-outline" data-tl="red" style="justify-content:flex-start;background:#fff1f2;border-color:#fb7185;color:#9f1239;padding:12px 14px;">
+                    <span style="display:inline-block;width:16px;height:16px;border-radius:4px;background:#dc2626;"></span>
+                    I don't get it yet. I need more practice in the Particle Lab.
+                  </button>
+                </div>
+                <div id="tl-feedback" style="margin-top:12px;font-size:13px;font-weight:700;color:var(--teal-900);background:var(--teal-50);padding:10px 12px;border-radius:10px;border:1px solid #a5f3fc;">
+                  Select a traffic-light card above to record your self-reflection.
+                </div>
+              </div>
+
+              <!-- Printable Certificate -->
+              <div>
+                <div class="grid-2 no-print" style="margin-bottom:12px;">
+                  <div>
+                    <label for="cert-name-input" style="display:block;font-size:11.5px;font-weight:800;margin-bottom:3px;">Student Name</label>
+                    <input type="text" id="cert-name-input" placeholder="Enter your full name..." />
+                  </div>
+                  <div>
+                    <label for="cert-grade-input" style="display:block;font-size:11.5px;font-weight:800;margin-bottom:3px;">Grade / Section</label>
+                    <input type="text" id="cert-grade-input" placeholder="e.g. Grade 4B" />
+                  </div>
+                </div>
+
+                <div style="background:linear-gradient(135deg,#164e63,#0e7490,#047857);color:#fff;border:3px solid #fbbf24;border-radius:20px;padding:22px;box-shadow:var(--shadow-md);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#fde047;">Altakween Private Schools</span>
+                    <span style="font-size:13px;font-weight:800;color:#cffafe;" dir="rtl">مدارس التكوين الخاصة</span>
+                  </div>
+                  <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Altakween Junior Solutions &amp; Water Scientist Certificate</div>
+                  <p style="font-size:13px;color:#ecfeff;margin-bottom:14px;">
+                    This certifies that <strong id="cert-out-name" style="color:#fde047;text-decoration:underline;">Altakween Young Chemist</strong> (<span id="cert-out-grade">Grade 4/5</span>) has mastered mixture separation, particle dissolving, and water pollution science in <strong>Cambridge Primary Science Lesson 3.4: Solutions</strong>.
+                  </p>
+                  <div style="border-top:1px solid rgba(255,255,255,0.22);padding-top:10px;display:flex;justify-content:space-between;font-size:12px;">
+                    <span>Self-Check: <strong id="cert-out-tl">Pending</strong></span>
+                    <span class="mono" style="color:#fde047;font-weight:800;">Total Earned: <span id="cert-out-xp">0 XP</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <strong>Altakween Private Schools (مدارس التكوين الخاصة)</strong> • Cambridge Primary Science Grade 4/5 • Lesson 3.4: Solutions (Pages 78–80)
+  </footer>
+
+  <!-- =========================================================================
+       VANILLA JAVASCRIPT — WRAPPED CLEANLY IN DOMContentLoaded
+  ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -----------------------------------------------------------------------
+      // CENTRAL STATE
+      // -----------------------------------------------------------------------
+      const state = {
+        xp: 0,
+        awarded: new Set(),
+        activeTab: 'tab-1',
+        // Tab 1
+        currentMix: 'a',
+        separatedMixes: new Set(),
+        sepAnimProgress: 0,
+        sepToolActive: null,
+        currentVocab: 'dissolve',
+        exploredVocab: new Set(['dissolve']),
+        checkedGoals: new Set(),
+        // Tab 2
+        solvent: 'water',       // 'water' | 'tea'
+        substance: 'sugar',     // 'sugar' | 'salt' | 'sand' | 'flour' | 'oil'
+        dissolveLevel: 0,       // 0 = unmixed, 1 = fully stirred
+        stirring: false,
+        stirAngle: 0,
+        xrayMode: false,
+        evaporated: false,
+        // Tab 3
+        pollutants: {
+          acids: false,
+          fertilisers: false,
+          pesticides: false,
+          oil: false,
+          plastics: false,
+          waste: false
+        },
+        raining: false,
+        rainDrops: [],
+        washedIn: false,
+        sensorActive: false,
+        classifiedPollutants: new Set(),
+        // Tab 4
+        wbCompleted: new Set(),
+        quizAnswered: {},
+        trafficLight: 'Pending'
+      };
+
+      const TOTAL_MILESTONES = 38;
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.add('show');
+        clearTimeout(banner._timer);
+        banner._timer = setTimeout(() => banner.classList.remove('show'), 2600);
+      }
+
+      function awardXP(key, amount, label) {
+        if (state.awarded.has(key)) return;
+        state.awarded.add(key);
+        state.xp += amount;
+
+        document.getElementById('xp-display').textContent = state.xp + ' XP';
+        document.getElementById('cert-out-xp').textContent = state.xp + ' XP';
+
+        const pct = Math.min(100, Math.round((state.awarded.size / TOTAL_MILESTONES) * 100));
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('progress-fill').style.width = pct + '%';
+
+        showToast(`+${amount} XP — ${label}`);
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB NAVIGATION
+      // -----------------------------------------------------------------------
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        tabButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+        tabPanels.forEach(panel => panel.classList.toggle('active', panel.id === tabId));
+        resizeAllCanvases();
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // -----------------------------------------------------------------------
+      // TAB 1A: GETTING STARTED MIXTURE SEPARATION STATION (PAGE 78)
+      // -----------------------------------------------------------------------
+      const mixturesData = {
+        a: {
+          title: 'a. Peanuts and Raisins',
+          desc: 'Two dry solids with large, easily visible pieces of different sizes and colors.',
+          bestTool: 'tweezers',
+          toolLabel: 'Hand-picking / Tweezers',
+          explanation: 'Correct! Peanuts and raisins are large solid pieces that can be easily separated by hand-picking or using tweezers.'
+        },
+        b: {
+          title: 'b. Sand and Water',
+          desc: 'An insoluble solid (sand) settled at the bottom of a liquid (water).',
+          bestTool: 'filter',
+          toolLabel: 'Filter Paper & Funnel',
+          explanation: 'Correct! Sand is insoluble and its grains are trapped by the tiny holes in filter paper while pure water passes through.'
+        },
+        c: {
+          title: 'c. Rice and Flour',
+          desc: 'A mixture of large rice grains and very fine powdery flour grains.',
+          bestTool: 'sieve',
+          toolLabel: 'Fine Mesh Sieve',
+          explanation: 'Correct! A fine mesh sieve lets the tiny flour powder fall through the holes while trapping the larger rice grains on top.'
+        },
+        d: {
+          title: 'd. Tea Leaves and Water',
+          desc: 'Insoluble tea leaves floating in brewed liquid tea.',
+          bestTool: 'strainer',
+          toolLabel: 'Tea Strainer',
+          explanation: 'Correct! A tea strainer catches the wet tea leaves while letting the liquid tea solution flow into the cup.'
+        },
+        e: {
+          title: 'e. Iron Filings and Rice',
+          desc: 'A magnetic metal powder (iron filings) mixed with non-magnetic rice grains.',
+          bestTool: 'magnet',
+          toolLabel: 'Bar Magnet',
+          explanation: 'Correct! Iron is a magnetic material, so a bar magnet attracts and lifts out all the iron filings while leaving the rice behind.'
+        }
+      };
+
+      const sepCanvas = document.getElementById('separation-canvas');
+      const sepCtx = sepCanvas.getContext('2d');
+
+      function selectMixture(key) {
+        state.currentMix = key;
+        state.sepAnimProgress = state.separatedMixes.has(key) ? 1 : 0;
+        state.sepToolActive = state.separatedMixes.has(key) ? mixturesData[key].bestTool : null;
+
+        document.querySelectorAll('[data-mix]').forEach(b => {
+          b.className = b.dataset.mix === key ? 'btn btn-primary' : 'btn btn-outline';
+        });
+
+        const info = mixturesData[key];
+        document.getElementById('mix-title').textContent = info.title;
+        document.getElementById('mix-desc').textContent = info.desc;
+
+        const fb = document.getElementById('sep-feedback');
+        if (state.separatedMixes.has(key)) {
+          fb.className = 'sub-box sub-box-emerald';
+          fb.style.color = 'var(--emerald-800)';
+          fb.textContent = info.explanation;
+        } else {
+          fb.className = 'sub-box sub-box-amber';
+          fb.style.color = 'var(--amber-800)';
+          fb.textContent = 'Select a separation tool above to test separating ' + info.title + '.';
+        }
+      }
+
+      document.querySelectorAll('[data-mix]').forEach(btn => {
+        btn.addEventListener('click', () => selectMixture(btn.dataset.mix));
+      });
+
+      document.querySelectorAll('[data-tool]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tool = btn.dataset.tool;
+          const info = mixturesData[state.currentMix];
+          const fb = document.getElementById('sep-feedback');
+
+          if (tool === info.bestTool) {
+            state.sepToolActive = tool;
+            state.sepAnimProgress = 0.05;
+            state.separatedMixes.add(state.currentMix);
+            document.getElementById('sep-counter').textContent = `${state.separatedMixes.size} / 5 Mixtures Separated`;
+
+            fb.className = 'sub-box sub-box-emerald';
+            fb.style.color = 'var(--emerald-800)';
+            fb.textContent = info.explanation;
+            awardXP('sep_' + state.currentMix, 15, `Separated ${info.title}`);
+          } else {
+            fb.className = 'sub-box sub-box-rose';
+            fb.style.color = 'var(--rose-700)';
+            fb.textContent = `Not ideal! That tool won't cleanly separate ${info.title}. Try matching the size, liquid state, or magnetism of the components!`;
+          }
+        });
+      });
+
+      function drawSeparationLoop() {
+        const w = sepCanvas.width;
+        const h = sepCanvas.height;
+        if (w > 0 && h > 0) {
+          sepCtx.clearRect(0, 0, w, h);
+          if (state.sepToolActive && state.sepAnimProgress < 1) {
+            state.sepAnimProgress = Math.min(1, state.sepAnimProgress + 0.025);
+          }
+
+          const p = state.sepAnimProgress;
+          const cx = w / 2;
+          const cy = h / 2;
+
+          sepCtx.fillStyle = '#0f172a';
+          sepCtx.font = 'bold 13px system-ui, sans-serif';
+          sepCtx.textAlign = 'center';
+          sepCtx.fillText(mixturesData[state.currentMix].title, cx, 24);
+
+          if (state.currentMix === 'a') {
+            // Peanuts & Raisins separating into two bowls
+            sepCtx.strokeStyle = '#64748b';
+            sepCtx.lineWidth = 2;
+            sepCtx.strokeRect(cx - 140, cy + 20, 100, 48);
+            sepCtx.strokeRect(cx + 40, cy + 20, 100, 48);
+            sepCtx.font = 'bold 11px system-ui, sans-serif';
+            sepCtx.fillText('Peanuts', cx - 90, cy + 82);
+            sepCtx.fillText('Raisins', cx + 90, cy + 82);
+
+            for (let i = 0; i < 8; i++) {
+              const px = (cx - 25 + (i % 4) * 16) * (1 - p) + (cx - 120 + (i % 4) * 20) * p;
+              const py = (cy - 10 + Math.floor(i / 4) * 16) * (1 - p) + (cy + 42 + Math.floor(i / 4) * 12) * p;
+              sepCtx.fillStyle = '#d97706';
+              sepCtx.beginPath();
+              sepCtx.ellipse(px, py, 8, 5, 0.2, 0, Math.PI * 2);
+              sepCtx.fill();
+
+              const rx = (cx - 20 + (i % 4) * 15) * (1 - p) + (cx + 60 + (i % 4) * 20) * p;
+              const ry = (cy + 10 + Math.floor(i / 4) * 14) * (1 - p) + (cy + 44 + Math.floor(i / 4) * 12) * p;
+              sepCtx.fillStyle = '#4c1d95';
+              sepCtx.beginPath();
+              sepCtx.arc(rx, ry, 5.5, 0, Math.PI * 2);
+              sepCtx.fill();
+            }
+          } else if (state.currentMix === 'b') {
+            // Sand & Water -> Filter Funnel + Beaker
+            sepCtx.strokeStyle = '#0284c7';
+            sepCtx.lineWidth = 2.5;
+            sepCtx.beginPath();
+            sepCtx.moveTo(cx - 45, 45);
+            sepCtx.lineTo(cx + 45, 45);
+            sepCtx.lineTo(cx + 8, 105);
+            sepCtx.lineTo(cx - 8, 105);
+            sepCtx.closePath();
+            sepCtx.stroke();
+
+            // Sand trapped in filter
+            sepCtx.fillStyle = '#eab308';
+            sepCtx.beginPath();
+            sepCtx.moveTo(cx - 26, 75);
+            sepCtx.lineTo(cx + 26, 75);
+            sepCtx.lineTo(cx + 7, 103);
+            sepCtx.lineTo(cx - 7, 103);
+            sepCtx.closePath();
+            sepCtx.fill();
+
+            // Beaker below with clear filtered water
+            sepCtx.strokeRect(cx - 45, h - 85, 90, 62);
+            sepCtx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+            const waterH = 10 + 36 * p;
+            sepCtx.fillRect(cx - 43, h - 25 - waterH, 86, waterH);
+            sepCtx.fillStyle = '#0f172a';
+            sepCtx.font = 'bold 11px system-ui, sans-serif';
+            sepCtx.fillText(p > 0.2 ? 'Sand trapped on filter paper • Clear water below' : 'Sand settled at bottom of water', cx, h - 8);
+          } else if (state.currentMix === 'c') {
+            // Rice & Flour -> Sieve
+            sepCtx.strokeStyle = '#475569';
+            sepCtx.lineWidth = 3;
+            sepCtx.strokeRect(cx - 75, cy - 25, 150, 26);
+
+            // Rice grains staying on top of sieve
+            for (let i = 0; i < 12; i++) {
+              sepCtx.fillStyle = '#fef3c7';
+              sepCtx.strokeStyle = '#b45309';
+              sepCtx.lineWidth = 1;
+              sepCtx.beginPath();
+              sepCtx.ellipse(cx - 60 + i * 11, cy - 10, 5, 2.5, 0.1, 0, Math.PI * 2);
+              sepCtx.fill();
+              sepCtx.stroke();
+            }
+
+            // Flour falling through sieve into pile below
+            sepCtx.fillStyle = '#e2e8f0';
+            sepCtx.beginPath();
+            sepCtx.moveTo(cx - 65 * p, h - 26);
+            sepCtx.lineTo(cx, h - 26 - 38 * p);
+            sepCtx.lineTo(cx + 65 * p, h - 26);
+            sepCtx.closePath();
+            sepCtx.fill();
+            sepCtx.fillStyle = '#0f172a';
+            sepCtx.font = 'bold 11px system-ui, sans-serif';
+            sepCtx.fillText(p > 0.2 ? 'Rice trapped on sieve • Fine flour passes through' : 'Rice grains mixed with fine flour', cx, h - 8);
+          } else if (state.currentMix === 'd') {
+            // Tea Leaves & Water -> Tea Strainer over Cup
+            sepCtx.strokeStyle = '#92400e';
+            sepCtx.lineWidth = 2.5;
+            sepCtx.beginPath();
+            sepCtx.arc(cx, cy - 25, 42, 0, Math.PI);
+            sepCtx.stroke();
+
+            // Tea leaves caught in strainer
+            for (let i = 0; i < 9; i++) {
+              sepCtx.fillStyle = '#14532d';
+              sepCtx.beginPath();
+              sepCtx.arc(cx - 24 + i * 6, cy - 12 + (i % 2) * 5, 4, 0, Math.PI * 2);
+              sepCtx.fill();
+            }
+
+            // Cup below with clear amber tea
+            sepCtx.strokeRect(cx - 42, h - 80, 84, 56);
+            sepCtx.fillStyle = 'rgba(217, 119, 6, 0.55)';
+            const teaH = 12 + 34 * p;
+            sepCtx.fillRect(cx - 40, h - 26 - teaH, 80, teaH);
+            sepCtx.fillStyle = '#0f172a';
+            sepCtx.font = 'bold 11px system-ui, sans-serif';
+            sepCtx.fillText(p > 0.2 ? 'Tea leaves caught in strainer • Liquid tea in cup' : 'Tea leaves floating in hot water', cx, h - 8);
+          } else {
+            // Iron Filings & Rice -> Bar Magnet
+            const magY = 58 + 20 * (1 - p);
+            sepCtx.fillStyle = '#dc2626';
+            sepCtx.fillRect(cx - 55, magY, 55, 22);
+            sepCtx.fillStyle = '#2563eb';
+            sepCtx.fillRect(cx, magY, 55, 22);
+            sepCtx.fillStyle = '#fff';
+            sepCtx.font = 'bold 11px system-ui, sans-serif';
+            sepCtx.fillText('N', cx - 28, magY + 15);
+            sepCtx.fillText('S', cx + 28, magY + 15);
+
+            // Rice remaining on tray below
+            for (let i = 0; i < 14; i++) {
+              sepCtx.fillStyle = '#fef3c7';
+              sepCtx.strokeStyle = '#b45309';
+              sepCtx.beginPath();
+              sepCtx.ellipse(cx - 75 + i * 11, h - 34, 5, 2.5, 0, 0, Math.PI * 2);
+              sepCtx.fill();
+              sepCtx.stroke();
+            }
+
+            // Iron filings pulled up to magnet poles
+            for (let i = 0; i < 14; i++) {
+              const ix = cx - 50 + (i % 7) * 16;
+              const iy = (h - 36) * (1 - p) + (magY + 26 + Math.floor(i / 7) * 5) * p;
+              sepCtx.fillStyle = '#334155';
+              sepCtx.fillRect(ix, iy, 5, 3);
+            }
+            sepCtx.fillStyle = '#0f172a';
+            sepCtx.fillText(p > 0.2 ? 'Magnetic iron filings lifted by magnet • Rice left behind' : 'Iron filings mixed with rice grains', cx, h - 8);
+          }
+        }
+        requestAnimationFrame(drawSeparationLoop);
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 1B: 11-WORD VOCABULARY EXPLORER & LEARNING GOALS (PAGE 78)
+      // -----------------------------------------------------------------------
+      const vocabulary11 = [
+        { word: 'dissolve', def: 'When a solid mixes completely with a liquid so its particles spread out into the spaces between the liquid particles and can no longer be seen.', ex: 'Sugar dissolves when stirred into warm tea.' },
+        { word: 'fertilisers', def: 'Chemicals that farmers add to soil to help crops grow better, which can wash into rivers and pollute water.', ex: 'Rainwater can wash chemical fertilisers from farm fields into nearby lakes.' },
+        { word: 'insoluble', def: 'Describes a solid that cannot dissolve in a liquid.', ex: 'Sand, tea leaves, and plastics are insoluble in water.' },
+        { word: 'pesticides', def: 'Chemicals sprayed on crops by farmers to kill pests like insects; they can dissolve in rainwater and pollute water.', ex: 'Pesticides washed into rivers can harm fish and aquatic plants.' },
+        { word: 'reversible', def: 'A change or process that can be undone to get the original substances back again.', ex: 'Dissolving salt in water is reversible by evaporating the water.' },
+        { word: 'soluble', def: 'Describes a solid that is able to dissolve in a liquid.', ex: 'Salt and sugar are soluble solids in water.' },
+        { word: 'solute', def: 'The solid substance that dissolves in a liquid to make a solution.', ex: 'In sea water, salt is the solute.' },
+        { word: 'solution', def: 'A uniform liquid mixture formed when a solute dissolves completely in a solvent.', ex: 'Sweet tea and sea water are both solutions.' },
+        { word: 'solvent', def: 'The liquid in which a solute dissolves to form a solution.', ex: 'In a cup of sweet tea, the liquid tea is the solvent.' },
+        { word: 'uniform', def: 'The same all the way through, with particles spread out evenly everywhere in the mixture.', ex: 'A solution is uniform—every sip of sweet tea tastes equally sweet.' },
+        { word: 'universal', def: 'Applying to almost everything; water is called the "universal solvent" because so many different substances dissolve in it.', ex: 'Water acts as the universal solvent in nature and in science labs.' }
+      ];
+
+      function renderVocabExplorer() {
+        const grid = document.getElementById('vocab-pill-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        vocabulary11.forEach(item => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'vocab-pill' + (item.word === state.currentVocab ? ' active' : '');
+          pill.textContent = item.word;
+
+          pill.addEventListener('click', () => {
+            state.currentVocab = item.word;
+            state.exploredVocab.add(item.word);
+            document.getElementById('vocab-counter').textContent = `${state.exploredVocab.size} / 11 Explored`;
+
+            document.querySelectorAll('.vocab-pill').forEach(p => {
+              p.classList.toggle('active', p.textContent === item.word);
+            });
+            updateVocabDisplay(item);
+            pronounceWord(item.word);
+            awardXP('vocab_' + item.word, 5, `Learned keyword: ${item.word}`);
+          });
+          grid.appendChild(pill);
+        });
+
+        updateVocabDisplay(vocabulary11[0]);
+      }
+
+      function updateVocabDisplay(item) {
+        document.getElementById('vocab-word-heading').textContent = item.word;
+        document.getElementById('vocab-word-def').textContent = item.def;
+        document.getElementById('vocab-word-ex').innerHTML = `<strong>Example:</strong> ${item.ex}`;
+      }
+
+      function pronounceWord(word) {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(word);
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+          } else {
+            showToast(`Word: "${word}"`);
+          }
+        } catch (err) {
+          showToast(`Word: "${word}"`);
+        }
+      }
+
+      document.getElementById('btn-pronounce-word').addEventListener('click', () => {
+        pronounceWord(state.currentVocab);
+      });
+
+      const learningGoals10 = [
+        'Investigate and describe dissolving',
+        'Decide if a solid is soluble or not',
+        'Learn that soluble and insoluble substances cause water pollution',
+        'Investigate how to separate a solution',
+        'Make drawings of observations',
+        'Measure liquids',
+        'Choose and use equipment in an investigation',
+        'Decide on the type of scientific enquiry to use to investigate a question',
+        'Learn that dissolving is a reversible process',
+        'Ask a question to investigate and find the answer'
+      ];
+
+      function renderLearningGoals() {
+        const list = document.getElementById('learning-goals-list');
+        if (!list) return;
+        list.innerHTML = '';
+
+        learningGoals10.forEach((goal, idx) => {
+          const row = document.createElement('label');
+          row.className = 'goal-item' + (state.checkedGoals.has(idx) ? ' checked' : '');
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = state.checkedGoals.has(idx);
+          cb.style.marginTop = '3px';
+
+          const span = document.createElement('span');
+          span.textContent = goal;
+
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              state.checkedGoals.add(idx);
+              row.classList.add('checked');
+              awardXP('goal_' + idx, 5, 'Checked learning objective');
+            } else {
+              state.checkedGoals.delete(idx);
+              row.classList.remove('checked');
+            }
+            document.getElementById('goals-counter').textContent = `${state.checkedGoals.size} / 10 Checked`;
+          });
+
+          row.appendChild(cb);
+          row.appendChild(span);
+          list.appendChild(row);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 2: LIVE PARTICLE-LEVEL DISSOLVING LAB (PAGE 79)
+      // -----------------------------------------------------------------------
+      const dissolveCanvas = document.getElementById('dissolve-canvas');
+      const dissolveCtx = dissolveCanvas.getContext('2d');
+
+      const substancesConfig = {
+        sugar: {
+          name: 'Sugar',
+          soluble: true,
+          badge: 'Soluble Solid (Solute)',
+          color: '#fef08a',
+          sensor: 'Tasting / Sensor Check: Sweet taste detected everywhere in the solution! Even though the white sugar crystals disappeared, the sugar particles are spread uniformly between the solvent particles.'
+        },
+        salt: {
+          name: 'Salt',
+          soluble: true,
+          badge: 'Soluble Solid (Solute)',
+          color: '#ffffff',
+          sensor: 'Conductivity / Tasting Check: High electrical conductivity & salty taste detected! Salt dissolved into invisible solute particles spread evenly throughout the liquid.'
+        },
+        sand: {
+          name: 'Sand',
+          soluble: false,
+          badge: 'Insoluble Solid',
+          color: '#eab308',
+          sensor: 'Sensor Check: Pure solvent only! Sand is insoluble—its heavy grains sink to the bottom of the beaker and do NOT enter the spaces between solvent particles.'
+        },
+        flour: {
+          name: 'Flour',
+          soluble: false,
+          badge: 'Insoluble Solid',
+          color: '#e2e8f0',
+          sensor: 'Sensor Check: Cloudy suspension! Flour is insoluble—its tiny particles float and make the liquid cloudy rather than forming a clear uniform solution.'
+        },
+        oil: {
+          name: 'Oil Drops',
+          soluble: false,
+          badge: 'Insoluble Liquid',
+          color: '#f59e0b',
+          sensor: 'Sensor Check: Immiscible top layer! Oil does not dissolve in water and floats in separate droplets on top of the solvent.'
+        }
+      };
+
+      let solventMolecules = [];
+      let addedParticles = [];
+
+      function initDissolveParticles() {
+        solventMolecules = [];
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 9; c++) {
+            solventMolecules.push({
+              bx: -95 + c * 24 + (r % 2) * 10,
+              by: -35 + r * 24,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+        resetSubstanceParticles();
+      }
+
+      function resetSubstanceParticles() {
+        state.dissolveLevel = 0;
+        state.stirring = false;
+        state.evaporated = false;
+        addedParticles = [];
+        for (let i = 0; i < 36; i++) {
+          addedParticles.push({
+            x: -32 + (i % 6) * 12,
+            y: 62 + Math.floor(i / 6) * 7,
+            tx: -88 + (i % 9) * 22 + ((Math.floor(i / 9)) % 2) * 8,
+            ty: -26 + Math.floor(i / 9) * 26
+          });
+        }
+        updateDissolveNarrative();
+      }
+
+      function updateDissolveNarrative() {
+        const sub = substancesConfig[state.substance];
+        const solvName = state.solvent === 'water' ? 'Pure Water' : 'Warm Tea';
+        document.getElementById('dissolve-title').textContent = `${sub.name} + ${solvName}`;
+        const badge = document.getElementById('dissolve-class-badge');
+        badge.textContent = sub.badge;
+        badge.className = sub.soluble ? 'badge badge-emerald' : 'badge badge-amber';
+
+        const nar = document.getElementById('dissolve-narrative');
+        if (state.evaporated) {
+          nar.innerHTML = sub.soluble
+            ? `<strong>Reversed by Evaporation!</strong> All the ${solvName.toLowerCase()} evaporated into gas, leaving pure <strong>${sub.name.toLowerCase()} crystals</strong> behind at the bottom of the beaker!`
+            : `All the ${solvName.toLowerCase()} evaporated, leaving the insoluble <strong>${sub.name.toLowerCase()}</strong> at the bottom.`;
+        } else if (state.dissolveLevel > 0.7) {
+          nar.innerHTML = sub.soluble
+            ? `<strong>Uniform Solution Formed!</strong> The ${sub.name.toLowerCase()} (<strong>solute</strong>) dissolved into the ${solvName.toLowerCase()} (<strong>solvent</strong>). Its particles spread evenly into the spaces between solvent particles.`
+            : `<strong>Did Not Dissolve!</strong> Even after stirring, ${sub.name.toLowerCase()} is <strong>insoluble</strong>—it does not form a clear uniform solution.`;
+        } else {
+          nar.innerHTML = `Click <strong>Stir Beaker</strong> to mix <strong>${sub.name}</strong> with <strong>${solvName}</strong> and watch what happens at the particle level!`;
+        }
+      }
+
+      document.querySelectorAll('[data-solvent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.solvent = btn.dataset.solvent;
+          document.querySelectorAll('[data-solvent]').forEach(b => {
+            b.className = b.dataset.solvent === state.solvent ? 'btn btn-primary' : 'btn btn-outline';
+          });
+          resetSubstanceParticles();
+          awardXP('solv_' + state.solvent, 8, `Selected solvent: ${state.solvent}`);
+        });
+      });
+
+      document.querySelectorAll('[data-substance]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.substance = btn.dataset.substance;
+          document.querySelectorAll('[data-substance]').forEach(b => {
+            b.className = b.dataset.substance === state.substance ? 'btn btn-amber' : 'btn btn-outline';
+          });
+          resetSubstanceParticles();
+          awardXP('sub_' + state.substance, 8, `Added ${substancesConfig[state.substance].name} to beaker`);
+        });
+      });
+
+      document.getElementById('btn-stir-beaker').addEventListener('click', () => {
+        state.evaporated = false;
+        state.stirring = true;
+        awardXP('stir_' + state.substance, 12, `Stirred ${substancesConfig[state.substance].name} in beaker`);
+      });
+
+      document.getElementById('btn-evaporate-reverse').addEventListener('click', () => {
+        state.evaporated = true;
+        state.stirring = false;
+        state.dissolveLevel = 0;
+        updateDissolveNarrative();
+        awardXP('evap_reverse', 15, 'Reversed dissolving via evaporation');
+      });
+
+      document.getElementById('btn-xray-toggle').addEventListener('click', () => {
+        state.xrayMode = !state.xrayMode;
+        const btn = document.getElementById('btn-xray-toggle');
+        btn.textContent = `Microscope X-Ray View (1,000,000×): ${state.xrayMode ? 'ON' : 'OFF'}`;
+        if (state.xrayMode) {
+          awardXP('xray_on', 15, 'Enabled 1,000,000× Particle X-Ray View');
+        }
+      });
+
+      document.getElementById('btn-sensor-test').addEventListener('click', () => {
+        const sub = substancesConfig[state.substance];
+        document.getElementById('sensor-readout').textContent = sub.sensor;
+        awardXP('sensor_' + state.substance, 10, `Tested ${sub.name} with sensor`);
+      });
+
+      function drawDissolveLoop() {
+        const w = dissolveCanvas.width;
+        const h = dissolveCanvas.height;
+        if (w > 0 && h > 0) {
+          dissolveCtx.clearRect(0, 0, w, h);
+          const cx = w / 2;
+          const cy = h / 2 + 12;
+
+          if (state.stirring) {
+            state.stirAngle += 0.18;
+            state.dissolveLevel = Math.min(1, state.dissolveLevel + 0.015);
+            if (state.dissolveLevel >= 1) {
+              state.stirring = false;
+              updateDissolveNarrative();
+            }
+          }
+
+          // Beaker Glass Outline
+          const bw = 230;
+          const bh = 210;
+          const bx = cx - bw / 2;
+          const by = cy - bh / 2;
+
+          // Liquid Body (unless evaporated)
+          if (!state.evaporated) {
+            let liquidColor = state.solvent === 'water' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(180, 83, 9, 0.48)';
+            if (state.substance === 'flour' && state.dissolveLevel > 0.2) {
+              liquidColor = 'rgba(226, 232, 240, 0.55)';
+            }
+            dissolveCtx.fillStyle = liquidColor;
+            dissolveCtx.fillRect(bx + 4, by + 48, bw - 8, bh - 52);
+          }
+
+          // Glass walls
+          dissolveCtx.strokeStyle = '#94a3b8';
+          dissolveCtx.lineWidth = 4;
+          dissolveCtx.beginPath();
+          dissolveCtx.moveTo(bx, by);
+          dissolveCtx.lineTo(bx, by + bh);
+          dissolveCtx.lineTo(bx + bw, by + bh);
+          dissolveCtx.lineTo(bx + bw, by);
+          dissolveCtx.stroke();
+
+          // Animated Stirring Rod
+          if (state.stirring) {
+            const rodX = cx + Math.sin(state.stirAngle) * 45;
+            dissolveCtx.strokeStyle = '#e2e8f0';
+            dissolveCtx.lineWidth = 6;
+            dissolveCtx.beginPath();
+            dissolveCtx.moveTo(rodX, by - 28);
+            dissolveCtx.lineTo(rodX - Math.sin(state.stirAngle) * 18, by + bh - 18);
+            dissolveCtx.stroke();
+          }
+
+          const sub = substancesConfig[state.substance];
+          const t = performance.now() * 0.003;
+
+          // Microscope X-Ray Solvent Molecules
+          if (state.xrayMode && !state.evaporated) {
+            solventMolecules.forEach(m => {
+              const mx = cx + m.bx + Math.sin(t + m.phase) * 3;
+              const my = cy + m.by + Math.cos(t + m.phase) * 3;
+              dissolveCtx.fillStyle = state.solvent === 'water' ? '#38bdf8' : '#d97706';
+              dissolveCtx.beginPath();
+              dissolveCtx.arc(mx, my, 8.5, 0, Math.PI * 2);
+              dissolveCtx.fill();
+            });
+          }
+
+          // Substance Particles
+          addedParticles.forEach((pt, idx) => {
+            let px = cx + pt.x;
+            let py = cy + pt.y;
+
+            if (!state.evaporated) {
+              if (sub.soluble) {
+                const mix = state.dissolveLevel;
+                px = (cx + pt.x) * (1 - mix) + (cx + pt.tx + Math.cos(t + idx) * 3) * mix;
+                py = (cy + pt.y) * (1 - mix) + (cy + pt.ty + Math.sin(t + idx) * 3) * mix;
+              } else if (state.substance === 'oil') {
+                const floatProgress = Math.max(0.2, state.dissolveLevel);
+                py = (cy + pt.y) * (1 - floatProgress) + (by + 48) * floatProgress;
+                px = cx + pt.tx * 0.85;
+              } else if (state.substance === 'flour') {
+                const cloud = state.dissolveLevel;
+                px = (cx + pt.x) * (1 - cloud) + (cx + pt.tx + Math.sin(t * 1.4 + idx) * 8) * cloud;
+                py = (cy + pt.y) * (1 - cloud) + (cy + pt.ty + Math.cos(t * 1.2 + idx) * 8) * cloud;
+              } else {
+                // Sand stays at bottom
+                px = cx + pt.tx * 0.9;
+                py = by + bh - 12 - (idx % 3) * 5;
+              }
+            } else {
+              // Evaporated: crystals left at bottom
+              px = cx + pt.tx * 0.9;
+              py = by + bh - 10 - (idx % 3) * 4;
+            }
+
+            // Hide dissolved solute in naked-eye mode unless X-Ray is ON
+            const hideInNakedEye = sub.soluble && state.dissolveLevel > 0.85 && !state.xrayMode && !state.evaporated;
+            if (!hideInNakedEye) {
+              dissolveCtx.fillStyle = sub.color;
+              dissolveCtx.beginPath();
+              dissolveCtx.arc(px, py, state.xrayMode ? 4.5 : 4, 0, Math.PI * 2);
+              dissolveCtx.fill();
+            }
+          });
+
+          // Top Canvas Status Banner
+          dissolveCtx.fillStyle = '#f8fafc';
+          dissolveCtx.font = 'bold 12px system-ui, sans-serif';
+          dissolveCtx.textAlign = 'center';
+          const bannerText = state.xrayMode
+            ? '1,000,000× X-RAY VIEW: SOLUTE DOTS FIT INTO SPACES BETWEEN SOLVENT CIRCLES'
+            : (sub.soluble && state.dissolveLevel > 0.85 && !state.evaporated)
+              ? 'NAKED EYE VIEW: CLEAR UNIFORM SOLUTION (TOGGLE X-RAY TO SEE SOLUTE!)'
+              : `${sub.name.toUpperCase()} IN ${state.solvent.toUpperCase()}`;
+          dissolveCtx.fillText(bannerText, cx, 22);
+        }
+        requestAnimationFrame(drawDissolveLoop);
+      }
+
+      // Equation Builder (Page 79 Examples)
+      const equationsData = [
+        {
+          title: '1. Sweet Cup of Tea (Page 79)',
+          solute: 'Sugar (solid)',
+          solvent: 'Liquid Tea',
+          result: 'Uniform Sweet Tea Solution',
+          key: 'eq_tea'
+        },
+        {
+          title: '2. Sea Water (Page 79)',
+          solute: 'Salt (solid)',
+          solvent: 'Water',
+          result: 'Salty Sea Water Solution',
+          key: 'eq_sea'
+        },
+        {
+          title: '3. Sand + Water Beaker',
+          solute: 'None (Sand is insoluble)',
+          solvent: 'Water',
+          result: 'Heterogeneous Mixture (Not a solution)',
+          key: 'eq_sand'
+        }
+      ];
+
+      function renderEquationBuilder() {
+        const grid = document.getElementById('equation-builder-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        equationsData.forEach(item => {
+          const box = document.createElement('div');
+          box.className = 'sub-box';
+          box.innerHTML = `
+            <h3 style="font-size:14.5px;font-weight:800;color:var(--indigo-800);margin-bottom:8px;">${item.title}</h3>
+            <div style="font-size:12.5px;margin-bottom:4px;"><strong>Solute:</strong> ${item.solute}</div>
+            <div style="font-size:12.5px;margin-bottom:4px;"><strong>Solvent:</strong> ${item.solvent}</div>
+            <div style="font-size:12.5px;margin-bottom:10px;"><strong>Result:</strong> <span style="color:var(--emerald-700);font-weight:800;">${item.result}</span></div>
+          `;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn-outline';
+          btn.style.width = '100%';
+          btn.style.fontSize = '12px';
+          btn.textContent = 'Verify Equation (+10 XP)';
+          btn.addEventListener('click', () => {
+            btn.classList.add('selected');
+            btn.textContent = 'Equation Verified!';
+            awardXP(item.key, 10, `Verified ${item.title}`);
+          });
+          box.appendChild(btn);
+          grid.appendChild(box);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 3: WATER POLLUTION & WATERSHED SIMULATOR (PAGES 79–80)
+      // -----------------------------------------------------------------------
+      const wsCanvas = document.getElementById('watershed-canvas');
+      const wsCtx = wsCanvas.getContext('2d');
+
+      function updateWatershedStatus() {
+        const p = state.pollutants;
+        const hasSoluble = p.acids || p.fertilisers || p.pesticides;
+        const hasInsoluble = p.oil || p.plastics || p.waste;
+
+        const visBadge = document.getElementById('visual-water-badge');
+        const visText = document.getElementById('watershed-visual-text');
+        const senBadge = document.getElementById('sensor-mode-badge');
+        const senText = document.getElementById('watershed-sensor-text');
+
+        if (!hasSoluble && !hasInsoluble) {
+          visBadge.textContent = 'Crystal-Clear Water';
+          visBadge.className = 'badge badge-emerald';
+          visText.textContent = 'The river and sea water look clean and healthy. Fish and aquatic plants are thriving.';
+        } else if (hasSoluble && !hasInsoluble) {
+          visBadge.textContent = 'Still Looks Clear!';
+          visBadge.className = 'badge badge-teal';
+          visText.textContent = 'Page 79 Key Insight: Even though acids, fertilisers, or pesticides have entered the water, the water STILL looks clear to our eyes because soluble pollutants dissolve completely!';
+        } else {
+          visBadge.textContent = 'Visibly Polluted!';
+          visBadge.className = 'badge badge-amber';
+          visText.textContent = 'Insoluble pollutants (oil slicks, floating plastics, or human body waste) do not dissolve—they float on the surface or cloud the water.';
+        }
+
+        if (state.sensorActive) {
+          senBadge.textContent = 'SENSOR ACTIVE';
+          senBadge.className = 'badge badge-amber';
+          const list = [];
+          if (p.acids) list.push('Factory Acids (soluble)');
+          if (p.fertilisers) list.push('Chemical Fertilisers (soluble)');
+          if (p.pesticides) list.push('Crop Pesticides (soluble)');
+          if (p.oil) list.push('Oil Slick (insoluble)');
+          if (p.plastics) list.push('Plastics (insoluble)');
+          if (p.waste) list.push('Human Body Waste (insoluble)');
+
+          senText.textContent = list.length === 0
+            ? 'Sensor Scan: 0 toxins detected. Dissolved oxygen is healthy for fish and plants.'
+            : `TOXIN ALERT! Detected: ${list.join(', ')}. Harmful to aquatic plants, fish, and people!`;
+        } else {
+          senBadge.textContent = 'Sensor Standby';
+          senBadge.className = 'badge badge-teal';
+          senText.textContent = 'Click "Activate Water Quality / Chemical Sensor" above to test for invisible dissolved pollutants.';
+        }
+      }
+
+      document.querySelectorAll('[data-pollutant]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.pollutant;
+          state.pollutants[key] = !state.pollutants[key];
+          btn.classList.toggle('selected', state.pollutants[key]);
+          if (state.pollutants[key] && (key === 'fertilisers' || key === 'pesticides')) {
+            state.raining = true;
+          }
+          updateWatershedStatus();
+          awardXP('poll_' + key, 10, `Tested watershed pollutant: ${key}`);
+        });
+      });
+
+      document.getElementById('btn-trigger-rain').addEventListener('click', () => {
+        state.raining = true;
+        state.washedIn = true;
+        for (let i = 0; i < 35; i++) {
+          state.rainDrops.push({
+            x: 30 + Math.random() * 240,
+            y: 45 + Math.random() * 60,
+            vy: 3.5 + Math.random() * 2
+          });
+        }
+        updateWatershedStatus();
+        awardXP('rain_wash', 10, 'Simulated rainwater washing farm chemicals into river');
+      });
+
+      document.getElementById('btn-water-sensor').addEventListener('click', () => {
+        state.sensorActive = !state.sensorActive;
+        const btn = document.getElementById('btn-water-sensor');
+        btn.textContent = state.sensorActive ? 'Chemical Sensor: ON' : 'Activate Water Quality / Chemical Sensor';
+        updateWatershedStatus();
+        if (state.sensorActive) {
+          awardXP('ws_sensor', 15, 'Activated chemical sensor to detect dissolved pollution');
+        }
+      });
+
+      document.getElementById('btn-clean-watershed').addEventListener('click', () => {
+        Object.keys(state.pollutants).forEach(k => state.pollutants[k] = false);
+        state.raining = false;
+        state.washedIn = false;
+        document.querySelectorAll('[data-pollutant]').forEach(b => b.classList.remove('selected'));
+        updateWatershedStatus();
+        showToast('Watershed restored to clean state.');
+      });
+
+      function drawWatershedLoop() {
+        const w = wsCanvas.width;
+        const h = wsCanvas.height;
+        if (w > 0 && h > 0) {
+          wsCtx.clearRect(0, 0, w, h);
+
+          // Sky
+          wsCtx.fillStyle = '#e0f2fe';
+          wsCtx.fillRect(0, 0, w, h);
+
+          // Rain cloud
+          wsCtx.fillStyle = state.raining ? '#64748b' : '#ffffff';
+          wsCtx.beginPath();
+          wsCtx.arc(110, 36, 22, 0, Math.PI * 2);
+          wsCtx.arc(136, 32, 26, 0, Math.PI * 2);
+          wsCtx.arc(164, 36, 20, 0, Math.PI * 2);
+          wsCtx.fill();
+
+          // Rain drops
+          if (state.raining) {
+            wsCtx.strokeStyle = '#0284c7';
+            wsCtx.lineWidth = 1.6;
+            state.rainDrops.forEach(d => {
+              d.y += d.vy;
+              if (d.y > h * 0.62) d.y = 52;
+              wsCtx.beginPath();
+              wsCtx.moveTo(d.x, d.y);
+              wsCtx.lineTo(d.x - 2, d.y + 8);
+              wsCtx.stroke();
+            });
+          }
+
+          // Green Land & Farm Hill
+          wsCtx.fillStyle = '#4ade80';
+          wsCtx.beginPath();
+          wsCtx.moveTo(0, h * 0.56);
+          wsCtx.lineTo(w * 0.56, h * 0.56);
+          wsCtx.lineTo(w * 0.64, h);
+          wsCtx.lineTo(0, h);
+          wsCtx.closePath();
+          wsCtx.fill();
+
+          // Factory on left
+          wsCtx.fillStyle = '#475569';
+          wsCtx.fillRect(22, h * 0.56 - 44, 54, 44);
+          wsCtx.fillRect(30, h * 0.56 - 64, 12, 20);
+          wsCtx.fillStyle = '#fff';
+          wsCtx.font = 'bold 10px system-ui, sans-serif';
+          wsCtx.textAlign = 'center';
+          wsCtx.fillText('Factory', 49, h * 0.56 - 18);
+
+          // Farm Crops in middle-left
+          for (let i = 0; i < 5; i++) {
+            wsCtx.fillStyle = '#15803d';
+            wsCtx.fillRect(105 + i * 24, h * 0.56 - 18, 12, 18);
+          }
+          wsCtx.fillStyle = '#14532d';
+          wsCtx.fillText('Farm Crops', 155, h * 0.56 + 14);
+
+          // River & Sea on right
+          const p = state.pollutants;
+          const anyPolluted = p.acids || p.fertilisers || p.pesticides || p.oil || p.plastics || p.waste;
+          wsCtx.fillStyle = p.waste ? '#78716c' : '#38bdf8';
+          wsCtx.beginPath();
+          wsCtx.moveTo(w * 0.54, h * 0.58);
+          wsCtx.lineTo(w, h * 0.58);
+          wsCtx.lineTo(w, h);
+          wsCtx.lineTo(w * 0.62, h);
+          wsCtx.closePath();
+          wsCtx.fill();
+
+          // Oil slick on water surface
+          if (p.oil) {
+            wsCtx.fillStyle = '#1e293b';
+            wsCtx.fillRect(w * 0.58, h * 0.58, w * 0.36, 7);
+          }
+
+          // Floating plastics
+          if (p.plastics) {
+            wsCtx.fillStyle = '#f43f5e';
+            wsCtx.fillRect(w * 0.66, h * 0.60, 12, 8);
+            wsCtx.fillStyle = '#facc15';
+            wsCtx.fillRect(w * 0.80, h * 0.61, 14, 7);
+          }
+
+          // Invisible dissolved toxin glow ONLY when Sensor is ON
+          if (state.sensorActive && (p.acids || p.fertilisers || p.pesticides)) {
+            wsCtx.fillStyle = 'rgba(234, 179, 8, 0.45)';
+            for (let i = 0; i < 16; i++) {
+              wsCtx.beginPath();
+              wsCtx.arc(w * 0.64 + (i % 5) * 26, h * 0.68 + Math.floor(i / 5) * 22, 5, 0, Math.PI * 2);
+              wsCtx.fill();
+            }
+          }
+
+          // Fish in river/sea
+          const fishX = w * 0.78 + Math.sin(performance.now() * 0.002) * 18;
+          const fishY = h * 0.78;
+          wsCtx.fillStyle = anyPolluted ? '#94a3b8' : '#f97316';
+          wsCtx.beginPath();
+          wsCtx.ellipse(fishX, fishY, 12, 6, 0, 0, Math.PI * 2);
+          wsCtx.fill();
+        }
+        requestAnimationFrame(drawWatershedLoop);
+      }
+
+      // Soluble vs. Insoluble Pollutant Classifier Game
+      const classifierItems = [
+        { name: 'Factory Acids', type: 'soluble', explain: 'Soluble! Acids dissolve in river and lake water, making pollution invisible to the eye.' },
+        { name: 'Chemical Fertilisers', type: 'soluble', explain: 'Soluble! Fertilisers dissolve in rainwater and wash from soil into rivers.' },
+        { name: 'Crop Pesticides', type: 'soluble', explain: 'Soluble! Pesticides sprayed on crops dissolve in rainwater and flow into rivers and the sea.' },
+        { name: 'Oil', type: 'insoluble', explain: 'Insoluble! Oil does not dissolve in water and floats on the surface.' },
+        { name: 'Plastics', type: 'insoluble', explain: 'Insoluble! Plastic bags and bottles do not dissolve in water.' },
+        { name: 'Human Body Waste', type: 'insoluble', explain: 'Insoluble! Listed on page 80 as an insoluble substance in water that causes pollution.' }
+      ];
+
+      function renderPollutantClassifier() {
+        const grid = document.getElementById('pollutant-classifier-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        classifierItems.forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'sub-box';
+
+          const title = document.createElement('div');
+          title.style.fontSize = '14px';
+          title.style.fontWeight = '800';
+          title.style.marginBottom = '8px';
+          title.textContent = item.name;
+
+          const row = document.createElement('div');
+          row.style.display = 'flex';
+          row.style.gap = '8px';
+
+          const fb = document.createElement('div');
+          fb.style.display = 'none';
+          fb.style.marginTop = '8px';
+          fb.style.fontSize = '12px';
+          fb.style.fontWeight = '700';
+
+          ['Soluble', 'Insoluble'].forEach(choice => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-outline';
+            b.style.flex = '1';
+            b.style.padding = '6px 10px';
+            b.style.fontSize = '12px';
+            b.textContent = choice;
+
+            b.addEventListener('click', () => {
+              const ok = choice.toLowerCase() === item.type;
+              fb.style.display = 'block';
+              fb.style.color = ok ? 'var(--emerald-700)' : 'var(--rose-700)';
+              fb.textContent = (ok ? 'Correct! ' : 'Try again — ') + item.explain;
+
+              if (ok) {
+                state.classifiedPollutants.add(idx);
+                document.getElementById('classifier-counter').textContent = `${state.classifiedPollutants.size} / 6 Classified`;
+                awardXP('clf_' + idx, 10, `Classified ${item.name} as ${item.type}`);
+              }
+            });
+            row.appendChild(b);
+          });
+
+          box.appendChild(title);
+          box.appendChild(row);
+          box.appendChild(fb);
+          grid.appendChild(box);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // TAB 4: TEXTBOOK QUESTIONS 1–8 (PAGE 80) & TIMSS QUIZ
+      // -----------------------------------------------------------------------
+      const textbookQuestions8 = [
+        {
+          id: 'q1',
+          q: '1. What is dissolving?',
+          scaffold: 'Dissolving is when a solid mixes completely with a liquid so its particles spread out into the spaces between the liquid particles.',
+          model: 'Dissolving is a type of mixing where a solid substance breaks into tiny particles that spread out evenly into the spaces between the particles of a liquid.'
+        },
+        {
+          id: 'q2a',
+          q: '2a. Can all solids dissolve?',
+          scaffold: 'No, only soluble solids can dissolve; insoluble solids (like sand) cannot dissolve.',
+          model: 'No, not all solids can dissolve. Only soluble solids (such as sugar and salt) dissolve; insoluble solids (such as sand) do not.'
+        },
+        {
+          id: 'q2b',
+          q: '2b. How do we know if a solid has dissolved?',
+          scaffold: 'The solid can no longer be seen in the clear liquid, and we can detect it by taste or evaporating the liquid.',
+          model: 'The solid seems to disappear into a clear uniform liquid, and we know it is still there because we can taste it (or recover it by evaporating the liquid).'
+        },
+        {
+          id: 'q3a',
+          q: '3a. Name the two parts of a solution.',
+          scaffold: 'The two parts of a solution are the solute and the solvent.',
+          model: 'A solution is made of two parts: the solute (the solid that dissolves) and the solvent (the liquid it dissolves in).'
+        },
+        {
+          id: 'q3b',
+          q: '3b. Give an example of each of the two parts.',
+          scaffold: 'In sea water, salt is the solute and water is the solvent (or sugar is the solute and tea is the solvent).',
+          model: 'In sea water, salt is the solute and water is the solvent. (In sweet tea, sugar is the solute and tea is the solvent.)'
+        },
+        {
+          id: 'q4',
+          q: '4. Why is a solution a mixture?',
+          scaffold: 'Because it is made of particles of different substances (solute and solvent) mixed together without forming a new chemical.',
+          model: 'A solution is a mixture because it contains particles of two or more different substances (the solute and the solvent) mixed uniformly together.'
+        },
+        {
+          id: 'q5',
+          q: '5. Why is water sometimes called the universal solvent?',
+          scaffold: 'Because so many different substances can dissolve in water.',
+          model: 'Water is called the universal solvent because so many different substances can dissolve in it.'
+        },
+        {
+          id: 'q6',
+          q: '6. Why can’t we sometimes see water pollution?',
+          scaffold: 'Because soluble pollutants dissolve completely in the water, so the water still looks clear.',
+          model: 'We cannot see soluble pollutants because they dissolve completely in the water, leaving the water looking clear even though harmful chemicals are present.'
+        },
+        {
+          id: 'q7a',
+          q: '7a. Name two soluble substances that cause water pollution.',
+          scaffold: 'Chemical fertilisers, pesticides, and factory acids.',
+          model: 'Any two of: chemical fertilisers, pesticides, or dissolved chemicals such as acids from factories.'
+        },
+        {
+          id: 'q7b',
+          q: '7b. Name two insoluble substances that cause water pollution.',
+          scaffold: 'Oil, plastics, and human body waste.',
+          model: 'Any two of: oil, plastics, or human body waste.'
+        },
+        {
+          id: 'q8',
+          q: '8. How do you think the use of pesticides affects the environment?',
+          scaffold: 'Pesticides kill crop pests, but rainwater can wash dissolved pesticides into rivers and the sea, harming fish, water plants, and animals.',
+          model: 'While pesticides protect crops from insect pests, rainwater dissolves them and washes them into rivers and the sea, poisoning fish, aquatic plants, and other wildlife.'
+        }
+      ];
+
+      function renderTextbookQuestions() {
+        const grid = document.getElementById('textbook-questions-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        textbookQuestions8.forEach(item => {
+          const box = document.createElement('div');
+          box.className = 'sub-box';
+
+          const title = document.createElement('div');
+          title.style.fontSize = '13.5px';
+          title.style.fontWeight = '800';
+          title.style.marginBottom = '8px';
+          title.textContent = item.q;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.placeholder = 'Type your answer or click Quick Scaffold below...';
+          input.style.marginBottom = '8px';
+
+          const btnRow = document.createElement('div');
+          btnRow.style.display = 'flex';
+          btnRow.style.flexWrap = 'wrap';
+          btnRow.style.gap = '8px';
+
+          const scafBtn = document.createElement('button');
+          scafBtn.type = 'button';
+          scafBtn.className = 'btn btn-outline';
+          scafBtn.style.padding = '5px 10px';
+          scafBtn.style.fontSize = '11.5px';
+          scafBtn.textContent = 'Insert Quick Scaffold';
+
+          const modelBtn = document.createElement('button');
+          modelBtn.type = 'button';
+          modelBtn.className = 'btn btn-primary';
+          modelBtn.style.padding = '5px 10px';
+          modelBtn.style.fontSize = '11.5px';
+          modelBtn.textContent = 'Compare with Model Answer (+10 XP)';
+
+          const modelDiv = document.createElement('div');
+          modelDiv.style.display = 'none';
+          modelDiv.style.marginTop = '8px';
+          modelDiv.style.padding = '8px 10px';
+          modelDiv.style.borderRadius = '8px';
+          modelDiv.style.background = 'var(--emerald-50)';
+          modelDiv.style.color = 'var(--emerald-800)';
+          modelDiv.style.fontSize = '12.5px';
+          modelDiv.style.fontWeight = '700';
+          modelDiv.textContent = 'Model Answer: ' + item.model;
+
+          scafBtn.addEventListener('click', () => {
+            input.value = item.scaffold;
+          });
+
+          modelBtn.addEventListener('click', () => {
+            modelDiv.style.display = 'block';
+            state.wbCompleted.add(item.id);
+            document.getElementById('wb-counter').textContent = `${state.wbCompleted.size} / 11 Parts Completed`;
+            awardXP('wb_' + item.id, 10, `Completed Page 80 ${item.q.split('.')[0]}`);
+          });
+
+          btnRow.appendChild(scafBtn);
+          btnRow.appendChild(modelBtn);
+          box.appendChild(title);
+          box.appendChild(input);
+          box.appendChild(btnRow);
+          box.appendChild(modelDiv);
+          grid.appendChild(box);
+        });
+      }
+
+      // 6-Question TIMSS Science Mastery Quiz
+      const timssQuiz6 = [
+        {
+          tier: 'Tier 1 • Knowledge',
+          q: '1. In a salt water solution, which substance is the solute and which is the solvent?',
+          options: [
+            'Salt is the solute and water is the solvent.',
+            'Water is the solute and salt is the solvent.'
+          ],
+          correct: 0,
+          explain: 'The solid that dissolves (salt) is the solute; the liquid it dissolves in (water) is the solvent.'
+        },
+        {
+          tier: 'Tier 1 • Knowledge',
+          q: '2. Why does a cup of sweet tea taste equally sweet at the top and at the bottom?',
+          options: [
+            'Because a solution is a uniform mixture with sugar particles spread evenly everywhere.',
+            'Because all the sugar stays floating only on the top.'
+          ],
+          correct: 0,
+          explain: 'Solutions are uniform mixtures—solute particles spread evenly throughout the solvent.'
+        },
+        {
+          tier: 'Tier 2 • Application',
+          q: '3. Which tool is best for separating a mixture of iron filings and rice grains?',
+          options: [
+            'A bar magnet (to attract the magnetic iron filings).',
+            'Filter paper and funnel.'
+          ],
+          correct: 0,
+          explain: 'Iron filings are magnetic while rice is not, so a bar magnet separates them cleanly.'
+        },
+        {
+          tier: 'Tier 2 • Application',
+          q: '4. A student stirs sand into water and leaves it for 5 minutes. What happens?',
+          options: [
+            'The sand settles at the bottom because sand is insoluble in water.',
+            'The sand dissolves to form a clear sand solution.'
+          ],
+          correct: 0,
+          explain: 'Sand is an insoluble solid and cannot dissolve in water.'
+        },
+        {
+          tier: 'Tier 3 • TIMSS Reasoning',
+          q: '5. A river near a farm looks crystal-clear, yet many fish are dying. Which explanation is scientifically accurate?',
+          options: [
+            'Soluble chemical fertilisers or pesticides dissolved invisibly in rainwater and washed into the river.',
+            'Crystal-clear water can never contain any dissolved substances.'
+          ],
+          correct: 0,
+          explain: 'Soluble pollutants dissolve completely in water, making polluted water look clear to the naked eye.'
+        },
+        {
+          tier: 'Tier 3 • TIMSS Reasoning',
+          q: '6. How can you prove that dissolving salt in water is a reversible process?',
+          options: [
+            'Warm the salt solution until the water evaporates, leaving solid salt crystals behind.',
+            'Pour the salt solution through a tea strainer.'
+          ],
+          correct: 0,
+          explain: 'Evaporating the solvent (water) recovers the solid solute (salt), proving dissolving is reversible.'
+        }
+      ];
+
+      function renderTimssQuiz() {
+        const grid = document.getElementById('timss-quiz-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        timssQuiz6.forEach((item, idx) => {
+          const box = document.createElement('div');
+          box.className = 'sub-box';
+
+          const badge = document.createElement('span');
+          badge.className = 'badge badge-amber';
+          badge.style.display = 'inline-block';
+          badge.style.marginBottom = '6px';
+          badge.textContent = item.tier;
+
+          const qText = document.createElement('div');
+          qText.style.fontSize = '13.5px';
+          qText.style.fontWeight = '800';
+          qText.style.marginBottom = '8px';
+          qText.textContent = item.q;
+
+          const fb = document.createElement('div');
+          fb.style.display = 'none';
+          fb.style.marginTop = '8px';
+          fb.style.fontSize = '12.5px';
+          fb.style.fontWeight = '700';
+          fb.style.padding = '7px 10px';
+          fb.style.borderRadius = '8px';
+
+          box.appendChild(badge);
+          box.appendChild(qText);
+
+          item.options.forEach((opt, optIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn btn-outline';
+            btn.style.width = '100%';
+            btn.style.justifyContent = 'flex-start';
+            btn.style.textAlign = 'left';
+            btn.style.marginBottom = '6px';
+            btn.textContent = opt;
+
+            btn.addEventListener('click', () => {
+              const ok = optIdx === item.correct;
+              fb.style.display = 'block';
+              fb.style.background = ok ? 'var(--emerald-50)' : 'var(--rose-50)';
+              fb.style.color = ok ? 'var(--emerald-800)' : 'var(--rose-700)';
+              fb.textContent = (ok ? 'Correct! ' : 'Try again — ') + item.explain;
+
+              if (ok) {
+                state.quizAnswered[idx] = true;
+                document.getElementById('quiz-score-badge').textContent = `Score: ${Object.keys(state.quizAnswered).length} / 6`;
+                awardXP('quiz_' + idx, 15, `Solved TIMSS Question ${idx + 1}`);
+              }
+            });
+
+            box.appendChild(btn);
+          });
+
+          box.appendChild(fb);
+          grid.appendChild(box);
+        });
+      }
+
+      // Traffic-light & Certificate Controls
+      document.querySelectorAll('[data-tl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const color = btn.dataset.tl;
+          const labels = {
+            green: 'Green — I get it! I can explain solutes, solvents, and water pollution to others.',
+            yellow: 'Yellow — I need a little more help with some vocabulary words.',
+            red: 'Red — I don’t get it yet. I need more practice in the Particle Lab.'
+          };
+          state.trafficLight = labels[color];
+          document.getElementById('tl-feedback').textContent = `Recorded: ${labels[color]}`;
+          document.getElementById('cert-out-tl').textContent = color.toUpperCase();
+          awardXP('tl_34', 15, 'Recorded self-reflection card');
+        });
+      });
+
+      document.getElementById('cert-name-input').addEventListener('input', (e) => {
+        document.getElementById('cert-out-name').textContent = e.target.value.trim() || 'Altakween Young Chemist';
+      });
+
+      document.getElementById('cert-grade-input').addEventListener('input', (e) => {
+        document.getElementById('cert-out-grade').textContent = e.target.value.trim() || 'Grade 4/5';
+      });
+
+      document.getElementById('btn-print-cert').addEventListener('click', () => {
+        window.print();
+      });
+
+      // -----------------------------------------------------------------------
+      // CANVAS RESIZING & RESET ALL
+      // -----------------------------------------------------------------------
+      function resizeCanvasElement(canvas) {
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+        }
+      }
+
+      function resizeAllCanvases() {
+        resizeCanvasElement(sepCanvas);
+        resizeCanvasElement(dissolveCanvas);
+        resizeCanvasElement(wsCanvas);
+      }
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        state.xp = 0;
+        state.awarded.clear();
+        state.separatedMixes.clear();
+        state.exploredVocab = new Set(['dissolve']);
+        state.checkedGoals.clear();
+        state.xrayMode = false;
+        state.evaporated = false;
+        Object.keys(state.pollutants).forEach(k => state.pollutants[k] = false);
+        state.raining = false;
+        state.sensorActive = false;
+        state.classifiedPollutants.clear();
+        state.wbCompleted.clear();
+        state.quizAnswered = {};
+        state.trafficLight = 'Pending';
+
+        document.getElementById('xp-display').textContent = '0 XP';
+        document.getElementById('cert-out-xp').textContent = '0 XP';
+        document.getElementById('progress-pct').textContent = '0%';
+        document.getElementById('progress-fill').style.width = '0%';
+        document.getElementById('sep-counter').textContent = '0 / 5 Mixtures Separated';
+        document.getElementById('vocab-counter').textContent = '1 / 11 Explored';
+        document.getElementById('goals-counter').textContent = '0 / 10 Checked';
+        document.getElementById('classifier-counter').textContent = '0 / 6 Classified';
+        document.getElementById('wb-counter').textContent = '0 / 11 Parts Completed';
+        document.getElementById('quiz-score-badge').textContent = 'Score: 0 / 6';
+        document.getElementById('cert-out-tl').textContent = 'Pending';
+        document.querySelectorAll('[data-pollutant]').forEach(b => b.classList.remove('selected'));
+
+        selectMixture('a');
+        renderVocabExplorer();
+        renderLearningGoals();
+        initDissolveParticles();
+        renderEquationBuilder();
+        updateWatershedStatus();
+        renderPollutantClassifier();
+        renderTextbookQuestions();
+        renderTimssQuiz();
+        resizeAllCanvases();
+        switchTab('tab-1');
+        showToast('All Lesson 3.4 activities and progress have been reset.');
+      });
+
+      window.addEventListener('resize', resizeAllCanvases);
+
+      // -----------------------------------------------------------------------
+      // BOOTSTRAP ON LOAD
+      // -----------------------------------------------------------------------
+      selectMixture('a');
+      renderVocabExplorer();
+      renderLearningGoals();
+      initDissolveParticles();
+      renderEquationBuilder();
+      updateWatershedStatus();
+      renderPollutantClassifier();
+      renderTextbookQuestions();
+      renderTimssQuiz();
+      resizeAllCanvases();
+      drawSeparationLoop();
+      drawDissolveLoop();
+      drawWatershedLoop();
+    });
+  </script>
+</body>
+</html>
